@@ -1,0 +1,119 @@
+/*
+ * Copyright (C) 2017 GreenWaves Technologies
+ * All rights reserved.
+ *
+ * This software may be modified and distributed under the terms
+ * of the BSD license.  See the LICENSE file for details.
+ *
+ */
+
+#ifndef __IIBASICKERNELS_H__
+#define __IIBASICKERNELS_H__
+
+#include "Gap.h"
+
+#ifndef Max
+    #define Max(a, b)               (((a)>(b))?(a):(b))
+#endif
+#ifndef Min
+    #define Min(a, b)               (((a)<(b))?(a):(b))
+#endif
+
+typedef struct {
+    unsigned int* __restrict__ R_hist;
+    unsigned int* __restrict__ G_hist;
+    unsigned int* __restrict__ B_hist;
+} KerWB_hist_prolog_HWC_ArgT;
+
+typedef struct {
+    unsigned char * __restrict__ In;
+    unsigned int W;
+    unsigned int H;
+    unsigned int* __restrict__  R_hist;
+    unsigned int* __restrict__  G_hist;
+    unsigned int* __restrict__  B_hist;
+    // unsigned char* R_norm;
+    // unsigned char* G_norm;
+    // unsigned char* B_norm;
+    // unsigned int isTileLast;
+}KerWB_hist_HWC_ArgT;
+
+
+
+typedef struct {
+    unsigned char Percentile;
+    unsigned int* __restrict__ R_hist;
+    unsigned int* __restrict__ G_hist;
+    unsigned int* __restrict__ B_hist;
+    unsigned char* R_norm;
+    unsigned char* G_norm;
+    unsigned char* B_norm;
+    unsigned int IMG_W;
+    unsigned int IMG_H;
+}KerWB_hist_epilog_HWC_ArgT;
+
+
+typedef struct {
+    unsigned char * __restrict__ In;
+    unsigned char * __restrict__ Out;
+    unsigned int W;
+    unsigned int H;
+    unsigned char* R_norm;
+    unsigned char* G_norm;
+    unsigned char* B_norm;
+}KerWB_norm_HWC_ArgT;
+
+
+
+typedef struct {
+    unsigned char * __restrict__ In;
+    unsigned char * __restrict__ Out0;
+    unsigned char * __restrict__ Out1;
+    unsigned char * __restrict__ Out2;
+    unsigned int W;
+    unsigned int H;
+    unsigned int isTileFirst;
+	unsigned int isTileLast;
+} KerDeMosaic_CHW_ArgT;
+
+typedef struct {
+    unsigned char * __restrict__ In;
+    unsigned int W;
+    unsigned int H;
+    unsigned char * __restrict__ Out;
+} KerDeMosaic_HWC_ArgT;
+
+typedef struct {
+    unsigned char * __restrict__ In;
+    unsigned int W;
+    unsigned int H;
+    unsigned char * __restrict__ Out;
+} KerDeMosaicAndResize_ArgT;
+
+
+//void KerWB_HWC(KerWB_HWC_ArgT*Arg);
+
+void KerWB_hist_prolog_HWC(KerWB_hist_prolog_HWC_ArgT *Arg);
+void KerWB_hist_HWC(KerWB_hist_HWC_ArgT* Arg);
+void KerWB_hist_epilog_HWC(KerWB_hist_epilog_HWC_ArgT* Arg);
+void KerWB_norm_HWC(KerWB_norm_HWC_ArgT*Arg);
+
+void KerDeMosaicAndResizeGRBG(KerDeMosaicAndResize_ArgT *Arg);
+void KerDeMosaicAndResizeGBRG(KerDeMosaicAndResize_ArgT *Arg);
+void KerDeMosaicAndResizeBGGR(KerDeMosaicAndResize_ArgT *Arg);
+void KerDeMosaicAndResizeRGGB(KerDeMosaicAndResize_ArgT *Arg);
+
+void KerDeMosaic_CHW_BGGR(KerDeMosaic_CHW_ArgT *Arg);
+void KerDeMosaic_CHW_RGGB(KerDeMosaic_CHW_ArgT *Arg);
+void KerDeMosaic_CHW_GBRG(KerDeMosaic_CHW_ArgT *Arg);
+void KerDeMosaic_CHW_GRBG(KerDeMosaic_CHW_ArgT *Arg);
+
+
+void KerDeMosaic_HWC_BGGR(KerDeMosaic_HWC_ArgT *Arg);
+void KerDeMosaic_HWC_RGGB(KerDeMosaic_HWC_ArgT *Arg);
+void KerDeMosaic_HWC_GBRG(KerDeMosaic_HWC_ArgT *Arg);
+void KerDeMosaic_HWC_GRBG(KerDeMosaic_HWC_ArgT *Arg);
+
+
+
+#endif //__IIBASICKERNELS_H__
